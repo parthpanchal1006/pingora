@@ -8,8 +8,8 @@ import clerkWebhook from "./webhooks/clerk.webhook.js";
 import { clerkMiddleware } from "@clerk/express";
 import User from "./models/user.model.js";
 import { connectDB } from "./lib/db.js";
-
-const app = express();
+import authRoutes from "./routes/auth.route.js"
+const app = express();  
 const PORT = process.env.PORT;
 const FRONTEND_URL = process.env.FRONTEND_URL;
 
@@ -28,6 +28,8 @@ app.use(clerkMiddleware());
 app.get("/health", (req, res) => {
   res.status(200).json({ ok: true });
 });
+
+app.use("/api/auth", authRoutes);
 
 if (fs.existsSync(publicDir)) {
   app.use(express.static(publicDir));
